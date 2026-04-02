@@ -3,26 +3,41 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "server",
-    "client"
+    "apps/web",
+    "apps/rag-api",
+    "libs/shared/api-interfaces",
+    "libs/shared/config",
+    "libs/shared/ui",
+    "libs/shared/models",
+    "libs/shared/utils",
+    "libs/feat/chat",
+    "libs/data-access/api"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:server": "nodemon --exec tsx server/src/index.ts",
-    "dev:client": "cd client && ng serve",
-    "build": "npm run build:server && npm run build:client",
-    "build:server": "cd server && npm run build",
-    "build:client": "cd client && ng build",
-    "test": "npm run test:server && npm run test:client",
-    "test:server": "cd server && npm test",
-    "test:client": "cd client && ng test --watch=false --browsers=ChromeHeadless"
+    "dev": "concurrently \"nx serve rag-api\" \"nx serve web\"",
+    "dev:api": "nx serve rag-api",
+    "dev:web": "nx serve web",
+    "build": "nx run-many --target=build --all",
+    "build:web": "nx build web",
+    "build:api": "nx build rag-api",
+    "test": "nx run-many --target=test --all",
+    "test:affected": "nx affected:test",
+    "lint": "nx run-many --target=lint --all",
+    "graph": "nx graph",
+    "ingest": "tsx apps/rag-api/src/scripts/ingest.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
+    "@nx/angular": "^22.6.4",
+    "@nx/eslint": "^22.6.4",
+    "@nx/jest": "^22.6.4",
+    "@nx/js": "^22.6.4",
+    "@nx/workspace": "^22.6.4",
     "concurrently": "^9.2.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
+    "nx": "^22.6.4",
     "prettier": "^3.8.1"
   }
 }

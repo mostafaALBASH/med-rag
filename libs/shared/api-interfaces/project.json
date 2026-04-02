@@ -1,0 +1,7 @@
+{
+  "name": "shared-api-interfaces",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/api-interfaces/src",
+  "tags": ["scope:shared", "type:api-interfaces"]
+}

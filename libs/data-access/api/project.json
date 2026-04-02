@@ -1,0 +1,7 @@
+{
+  "name": "data-access-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/data-access/api/src",
+  "tags": ["scope:data-access", "type:data-access"]
+}

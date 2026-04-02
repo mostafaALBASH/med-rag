@@ -1,0 +1,51 @@
+{
+  "name": "rag-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/rag-api/src",
+  "tags": ["app:api", "scope:app"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/rag-api",
+        "main": "apps/rag-api/src/index.ts",
+        "tsConfig": "apps/rag-api/tsconfig.json",
+        "assets": ["apps/rag-api/src/assets"]
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "rag-api:build",
+        "runBuildTargetDependencies": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "rag-api:build:development",
+          "watch": true
+        },
+        "production": {
+          "buildTarget": "rag-api:build:production"
+        }
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/rag-api"],
+      "options": {
+        "jestConfig": "apps/rag-api/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/rag-api/**/*.ts"]
+      }
+    }
+  }
+}

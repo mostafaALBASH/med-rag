@@ -10,7 +10,109 @@
       "Bash(git --version)",
       "Bash(git config:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(cat c:/ws/med_rag/server/jest.config.*)",
+      "Bash(ls c:/ws/med_rag/.env*)",
+      "Bash(ls c:/ws/med_rag/server/.env*)",
+      "Bash(find /c/ws/med_rag/client/src -type f -name *.ts)",
+      "Bash(find /c/ws/med_rag -not -path */node_modules/* -not -path */.angular/* -not -path */dist/* -not -path */coverage/* -type f)",
+      "Bash(git -C /c/ws/med_rag log --oneline)",
+      "Bash(git -C /c/ws/med_rag status)",
+      "Bash(cat /c/ws/med_rag/Skills_Guide_Medicine_RAG_Project \\\\\\(2\\\\\\).md)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(list\\(d.keys\\(\\)\\), indent=2\\)\\)\")",
+      "Bash(git -C /c/ws/med_rag log --oneline -15)",
+      "Bash(ls /c/ws/med_rag/client/*.json)",
+      "Bash(npm --version)",
+      "Bash(npx nx:*)",
+      "Bash(git checkout:*)",
+      "Bash(git mv:*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"additionalContext\": \"Git branch: '$(git branch --show-current)'. Node: '$(node -v)'. Last commit: '$(git log --oneline -1)'\"}'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r '.tool_input.command // empty'); if echo \"$CMD\" | grep -qiE 'rm -rf /|drop table|DROP DATABASE|truncate|format c'; then echo 'BLOCKED: Destructive command detected' >&2; exit 2; fi; exit 0"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); FILE=$(echo \"$INPUT\" | jq -r '.tool_input.file_path // empty'); if echo \"$FILE\" | grep -qE '\\.(env|pem|key)$'; then echo 'BLOCKED: Cannot modify sensitive files (.env, .pem, .key)' >&2; exit 2; fi; exit 0"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); FILE=$(echo \"$INPUT\" | jq -r '.tool_input.file_path // empty'); if echo \"$FILE\" | grep -qE '\\.(ts|tsx|html|scss)$'; then npx prettier --write \"$FILE\" 2>/dev/null; fi; exit 0"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$(date '+%Y-%m-%d %H:%M:%S'): Claude Code session task completed\" >> .claude/session-log.txt",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); MSG=$(echo \"$INPUT\" | jq -r '.message // \"Claude needs attention\"'); osascript -e \"display notification \\\"$MSG\\\" with title \\\"Claude Code\\\"\" 2>/dev/null || notify-send \"Claude Code\" \"$MSG\" 2>/dev/null; exit 0",
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "c:/ws/med_rag"
+      ]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    }
   }
 }

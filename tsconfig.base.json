@@ -1,0 +1,26 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@med-rag/shared/api-interfaces": ["libs/shared/api-interfaces/src/index.ts"],
+      "@med-rag/shared/config": ["libs/shared/config/src/index.ts"],
+      "@med-rag/shared/ui": ["libs/shared/ui/src/index.ts"],
+      "@med-rag/shared/models": ["libs/shared/models/src/index.ts"],
+      "@med-rag/shared/utils": ["libs/shared/utils/src/index.ts"],
+      "@med-rag/feat/chat": ["libs/feat/chat/src/index.ts"],
+      "@med-rag/data-access/api": ["libs/data-access/api/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

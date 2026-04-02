@@ -1,13 +1,13 @@
 # Dependencies
 node_modules/
-client/node_modules/
-server/node_modules/
 
 # Build output
 dist/
-client/dist/
-server/dist/
 build/
+
+# NX cache
+.nx/cache
+.nx/workspace-data
 
 # Environment variables
 .env
@@ -34,13 +34,8 @@ Thumbs.db
 # Test coverage
 coverage/
 
-# Compiled JS from TS (keep src)
-server/src/**/*.js
-server/src/**/*.js.map
-
 # Angular cache
 .angular/
-client/.angular/
 
 # Temp files
 *.tmp

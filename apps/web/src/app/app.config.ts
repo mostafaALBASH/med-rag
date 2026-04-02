@@ -12,8 +12,7 @@ import { provideEffects } from '@ngrx/effects';
 import { provideMarkdown } from 'ngx-markdown';
 import { routes } from './app.routes';
 import { absoluteUrlInterceptor } from './core/interceptors/absolute-url.interceptor';
-import { interactionFeature } from './store/interaction.reducer';
-import { InteractionEffects } from './store/interaction.effects';
+import { interactionFeature, InteractionEffects } from '@med-rag/data-access/api';
 
 export const appConfig: ApplicationConfig = {
   providers: [

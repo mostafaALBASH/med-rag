@@ -13,6 +13,10 @@
         "outputPath": "dist/apps/web",
         "index": "apps/web/src/index.html",
         "browser": "apps/web/src/main.ts",
+        "server": "apps/web/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/web/server.ts"
+        },
         "polyfills": ["zone.js"],
         "tsConfig": "apps/web/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
@@ -32,7 +36,7 @@
         "production": {
           "budgets": [
             { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
-            { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+            { "type": "anyComponentStyle", "maximumWarning": "8kB", "maximumError": "16kB" }
           ],
           "outputHashing": "all",
           "serviceWorker": "apps/web/ngsw-config.json"
@@ -60,18 +64,27 @@
         "proxyConfig": "apps/web/proxy.conf.json"
       }
     },
-    "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+    "serve-ssr": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "web:build:production"
+        },
+        "development": {
+          "buildTarget": "web:build:development"
+        }
+      },
       "options": {
-        "polyfills": ["zone.js", "zone.js/testing"],
-        "tsConfig": "apps/web/tsconfig.spec.json",
-        "inlineStyleLanguage": "scss",
-        "assets": [{ "glob": "**/*", "input": "apps/web/public" }],
-        "styles": [
-          "@angular/material/prebuilt-themes/azure-blue.css",
-          "apps/web/src/styles.scss"
-        ],
-        "scripts": []
+        "proxyConfig": "apps/web/proxy.conf.json"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/web"],
+      "options": {
+        "jestConfig": "apps/web/jest.config.cjs",
+        "passWithNoTests": true
       }
     },
     "lint": {

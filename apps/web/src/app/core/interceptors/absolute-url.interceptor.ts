@@ -6,7 +6,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformServer } from '@angular/common';
-import { getRagApiUrl } from '@med-rag/shared-config';
+import { getRagApiUrl } from '@med-rag/shared/config';
 
 export const absoluteUrlInterceptor: HttpInterceptorFn = (req, next) => {
   const platformId = inject(PLATFORM_ID);

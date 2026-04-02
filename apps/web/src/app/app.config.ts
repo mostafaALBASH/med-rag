@@ -9,6 +9,7 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
+import { provideMarkdown } from 'ngx-markdown';
 import { routes } from './app.routes';
 import { absoluteUrlInterceptor } from './core/interceptors/absolute-url.interceptor';
 import { interactionFeature } from './store/interaction.reducer';
@@ -25,6 +26,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptors([absoluteUrlInterceptor])),
     provideStore({ [interactionFeature.name]: interactionFeature.reducer }),
     provideEffects([InteractionEffects]),
+    provideMarkdown(),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',

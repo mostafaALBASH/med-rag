@@ -235,6 +235,7 @@ export class InteractionPageComponent implements OnInit, OnDestroy {
     this.route.queryParams.subscribe((params) => {
       if (params['drugs']) {
         const drugs = (params['drugs'] as string).split(',').map((d) => d.trim()).filter(Boolean);
+        this.store.dispatch(InteractionActions.clearDrugs());
         drugs.forEach((name) => this.store.dispatch(InteractionActions.addDrug({ name })));
       }
     });

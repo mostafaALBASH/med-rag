@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "skills": {
+    "Agentic UX Design - Relationship-Centric Interfaces": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "73ac671127891854f2bfb4aff991a822d270cf0b7879fc6cfa01e6be78e5cf25"
+    },
+    "adaptive-communication": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "3a7e873a456d0a84eae3d82494c64b4284ba20d9e3fb69064b69a8ebecf8f939"
+    },
+    "bencium-aeo": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "b673cd1d7cb3cadb4afdd7887d7981658e916545eedfd5f0cc8f45cc3753ed31"
+    },
+    "bencium-code-conventions": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "15c48722fb855060db3cdccdb9600d22b98b092c1b0ec58891d52c3f20ae8f96"
+    },
+    "bencium-controlled-ux-designer": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "0221b3cc4cbc393a8ecc823cce9eb07ed369fe38c45e65c42fde41b257c481b1"
+    },
+    "bencium-impact-designer": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "7dcc22fcd80743f57faed3984a9ca7617868e8b1adda3fafdcd7894471d8914a"
+    },
+    "bencium-innovative-ux-designer": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "6d5de8eb29c8a3a86683b16031a36c84e132d541c24a3c261efd40e1409305f1"
+    },
+    "contrast-checker": {
+      "source": "accesslint/claude-marketplace",
+      "sourceType": "github",
+      "computedHash": "eed67fa9d33b93d90f6cbcb29c56a19d873f3abd7f697c4478acc46ef5a3af20"
+    },
+    "design-audit": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "be4427bc445752b11968a22ded63f16a756235e24cef2c06a5d723f8102287dd"
+    },
+    "frontend-design": {
+      "source": "anthropics/claude-code",
+      "sourceType": "github",
+      "computedHash": "e8118284a6365753790d44bb2758a6032b3af27fa84696428d9233f2be0f4e78"
+    },
+    "human-architect-mindset": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "59f31549dfcbd65569a9ddebc2840161a560f6a80844e0046da75f298d340437"
+    },
+    "link-purpose": {
+      "source": "accesslint/claude-marketplace",
+      "sourceType": "github",
+      "computedHash": "7b4484e84f8f2d2f9af4962496aff3a0c86d3e02a3785206531e143ba5966b86"
+    },
+    "negentropy-lens": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "3a52d747edbf1aad667cc07ad26c1982779e9617aab82907713100be17ff2504"
+    },
+    "refactor": {
+      "source": "accesslint/claude-marketplace",
+      "sourceType": "github",
+      "computedHash": "b80ec2e16d8745ff68a700a165689a8b71ac0c5c915b6a09cf4c1e359fd1f6c8"
+    },
+    "renaissance-architecture": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "42905d0716cdb3a4e3474a1c52e15b40f6a605885edce035b70d78d11ad0eba8"
+    },
+    "ui-typography": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "148e35f41f0a4b317fb83b4efdf7308a829e6dc153f1377d963807ce7b85304e"
+    },
+    "use-of-color": {
+      "source": "accesslint/claude-marketplace",
+      "sourceType": "github",
+      "computedHash": "dc521647e06da79dcde2a708741d1929fee016719ea8dfd90f80375b302f6af6"
+    },
+    "vanity-engineering-review": {
+      "source": "bencium/bencium-claude-code-design-skill",
+      "sourceType": "github",
+      "computedHash": "fb3c6ba844a36a5a6cc0190ce4675e142ba26a30228c879f50d7cebe8c3c68c0"
+    }
+  }
+}

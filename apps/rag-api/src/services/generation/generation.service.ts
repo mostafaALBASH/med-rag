@@ -53,6 +53,14 @@ export async function streamInteractionCheck(
   res.setHeader('X-Accel-Buffering', 'no'); // Disable nginx buffering
   res.flushHeaders();
 
+  if (confidence === 'not_found' || chunks.length === 0) {
+    const fallback = 'Based on available FDA label data, no significant interaction information was found for this combination. This does not constitute medical advice — consult a pharmacist or physician.';
+    res.write(`data: ${JSON.stringify({ type: 'token', token: fallback })}\n\n`);
+    res.write(`data: ${JSON.stringify({ type: 'done', citations: [], confidence: 'not_found', summary: fallback, generated_text: fallback })}\n\n`);
+    res.end();
+    return;
+  }
+
   const contextText = buildContextText(chunks);
 
   try {

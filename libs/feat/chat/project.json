@@ -1,7 +1,0 @@
-{
-  "name": "feat-chat",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "projectType": "library",
-  "sourceRoot": "libs/feat/chat/src",
-  "tags": ["scope:feat", "type:feature"]
-}

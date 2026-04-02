@@ -7,11 +7,7 @@
     "apps/rag-api",
     "libs/shared/api-interfaces",
     "libs/shared/config",
-    "libs/shared/ui",
-    "libs/shared/models",
-    "libs/shared/utils",
-    "libs/feat/chat",
-    "libs/data-access/api"
+    "libs/shared/utils"
   ],
   "scripts": {
     "dev": "concurrently \"nx serve rag-api\" \"nx serve web\"",

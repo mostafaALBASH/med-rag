@@ -6,13 +6,11 @@
   "tags": ["app:api", "scope:app"],
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/rag-api"],
       "options": {
-        "outputPath": "dist/apps/rag-api",
-        "main": "apps/rag-api/src/index.ts",
-        "tsConfig": "apps/rag-api/tsconfig.json",
-        "assets": ["apps/rag-api/src/assets"]
+        "command": "tsc -p apps/rag-api/tsconfig.json",
+        "cwd": "{workspaceRoot}"
       }
     },
     "serve": {
@@ -40,7 +38,7 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/apps/rag-api"],
       "options": {
-        "jestConfig": "apps/rag-api/jest.config.ts",
+        "jestConfig": "apps/rag-api/jest.config.cjs",
         "passWithNoTests": true
       }
     },

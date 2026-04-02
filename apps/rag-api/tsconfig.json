@@ -4,8 +4,8 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "ignoreDeprecations": "6.0",
     "lib": ["ES2022"],
+    "rootDir": "../../",
     "outDir": "../../dist/apps/rag-api",
     "strict": true,
     "forceConsistentCasingInFileNames": true,
@@ -15,9 +15,10 @@
     "sourceMap": true,
     "baseUrl": ".",
     "paths": {
-      "@med-rag/shared-api-interfaces": ["../../libs/shared/api-interfaces/src/index.ts"],
-      "@med-rag/shared-config": ["../../libs/shared/config/src/index.ts"],
-      "@med-rag/shared-utils": ["../../libs/shared/utils/src/index.ts"]
+      "@med-rag/shared/api-interfaces": ["../../libs/shared/api-interfaces/src/index.ts"],
+      "@med-rag/shared/config": ["../../libs/shared/config/src/index.ts"],
+      "@med-rag/shared/utils": ["../../libs/shared/utils/src/index.ts"],
+      "@med-rag/shared/models": ["../../libs/shared/models/src/index.ts"]
     }
   },
   "include": ["src/**/*"],

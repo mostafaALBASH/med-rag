@@ -14,7 +14,7 @@ import {
   streamInteractionCheck,
 } from '../services/generation/generation.service.js';
 import { logger } from '../utils/logger.js';
-import { API_ROUTES } from '@med-rag/shared-api-interfaces';
+import { API_ROUTES } from '@med-rag/shared/api-interfaces';
 
 export const interactionsRouter = Router();
 

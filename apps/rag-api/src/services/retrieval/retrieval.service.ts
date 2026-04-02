@@ -6,8 +6,8 @@ import { ChromaClient, Collection } from 'chromadb';
 import { pipeline } from '@xenova/transformers';
 import { logger } from '../../utils/logger.js';
 import { env } from '../../config/index.js';
-import { scoreToConfidence } from '@med-rag/shared-utils';
-import type { ConfidenceLevel } from '@med-rag/shared-api-interfaces';
+import { scoreToConfidence } from '@med-rag/shared/utils';
+import type { ConfidenceLevel } from '@med-rag/shared/api-interfaces';
 
 const COLLECTION_NAME = 'drug_labels';
 const RETRIEVAL_TOP_K = 20;

@@ -15,9 +15,10 @@ module.exports = {
   ],
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1',
-    '^@med-rag/shared-api-interfaces$': '<rootDir>/../../libs/shared/api-interfaces/src/index.ts',
-    '^@med-rag/shared-config$': '<rootDir>/../../libs/shared/config/src/index.ts',
-    '^@med-rag/shared-utils$': '<rootDir>/../../libs/shared/utils/src/index.ts',
+    '^@med-rag/shared/api-interfaces$': '<rootDir>/../../libs/shared/api-interfaces/src/index.ts',
+    '^@med-rag/shared/config$': '<rootDir>/../../libs/shared/config/src/index.ts',
+    '^@med-rag/shared/utils$': '<rootDir>/../../libs/shared/utils/src/index.ts',
+    '^@med-rag/shared/models$': '<rootDir>/../../libs/shared/models/src/index.ts',
     '^p-queue$': '<rootDir>/__mocks__/p-queue.cjs',
   },
   coverageDirectory: '../../coverage/apps/rag-api',

@@ -6,7 +6,7 @@ import { pipeline } from '@xenova/transformers';
 import { ChromaClient } from 'chromadb';
 import { logger } from '../../utils/logger.js';
 import { env } from '../../config/index.js';
-import type { SectionType } from '@med-rag/shared-api-interfaces';
+import type { SectionType } from '@med-rag/shared/api-interfaces';
 
 const OPENFDA_BASE = 'https://api.fda.gov/drug/label.json';
 const COLLECTION_NAME = 'drug_labels';

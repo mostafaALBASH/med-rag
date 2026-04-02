@@ -12,7 +12,7 @@ import type {
   Citation,
   DrugInteraction,
   ConfidenceLevel,
-} from '@med-rag/shared-api-interfaces';
+} from '@med-rag/shared/api-interfaces';
 
 const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 

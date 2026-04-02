@@ -4,10 +4,7 @@
   "private": true,
   "workspaces": [
     "apps/web",
-    "apps/rag-api",
-    "libs/shared/api-interfaces",
-    "libs/shared/config",
-    "libs/shared/utils"
+    "apps/rag-api"
   ],
   "scripts": {
     "dev": "concurrently \"nx serve rag-api\" \"nx serve web\"",
@@ -24,6 +21,7 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.2.23",
+    "@angular-devkit/core": "^19.2.23",
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@nx/angular": "^22.6.4",
@@ -31,10 +29,17 @@
     "@nx/jest": "^22.6.4",
     "@nx/js": "^22.6.4",
     "@nx/workspace": "^22.6.4",
+    "@types/jest": "^30.0.0",
     "concurrently": "^9.2.1",
     "husky": "^9.1.7",
+    "jest-environment-jsdom": "^30.3.0",
+    "jest-preset-angular": "^16.1.2",
     "lint-staged": "^16.4.0",
     "nx": "^22.6.4",
-    "prettier": "^3.8.1"
+    "prettier": "^3.8.1",
+    "typescript": "~5.7.2"
+  },
+  "dependencies": {
+    "marked": "^17.0.5"
   }
 }

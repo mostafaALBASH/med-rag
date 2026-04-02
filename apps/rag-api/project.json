@@ -16,19 +16,23 @@
       }
     },
     "serve": {
-      "executor": "@nx/js:node",
+      "executor": "nx:run-commands",
       "defaultConfiguration": "development",
       "options": {
-        "buildTarget": "rag-api:build",
-        "runBuildTargetDependencies": false
+        "command": "node --import tsx/esm --watch src/index.ts",
+        "cwd": "apps/rag-api",
+        "env": {
+          "NODE_ENV": "development"
+        }
       },
       "configurations": {
         "development": {
-          "buildTarget": "rag-api:build:development",
-          "watch": true
+          "command": "node --import tsx/esm --watch src/index.ts",
+          "cwd": "apps/rag-api"
         },
         "production": {
-          "buildTarget": "rag-api:build:production"
+          "command": "node dist/index.js",
+          "cwd": "apps/rag-api"
         }
       }
     },

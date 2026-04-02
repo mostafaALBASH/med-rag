@@ -69,3 +69,45 @@ See `.claude/skills/README.md` for index.
 - RxNorm endpoint: https://rxnav.nlm.nih.gov/REST/
 - ChromaDB collection name: "drug_labels"
 - API route constants: `@med-rag/shared/api-interfaces` (single source of truth)
+
+## Skill Usage Policy — Always Apply Relevant Skills
+
+Before starting ANY task, scan all skills in .claude/skills/ to find every skill that matches the current request. Always apply ALL relevant skills together. Never skip this step.
+
+### Skill Categories and When to Apply:
+
+**UX/UI & Design:**
+agentic-ux-design-relationship-centric-inter..., bencium-aeo, bencium-controlled-ux-designer, bencium-impact-designer, bencium-innovative-ux-designer, brand-guidelines, design-audit, frontend-design, human-architect-mindset, negentropy-lens, renaissance-architecture, ui-typography, vanity-engineering-review
+→ Apply on ANY frontend, styling, layout, design system, UX review, or visual task.
+
+**Angular Specific:**
+angular-component, ngrx-store, angular-signals-reactivity.md, angular-ssr.md, angular-testing.md, angular-performance.md, nx-monorepo.md, express-route
+→ Apply on ANY Angular component, state management, SSR, routing, testing, or performance task.
+
+**Code Quality & Testing:**
+api-testing, webapp-testing, bencium-code-conventions, angular-testing.md
+→ Apply on ANY testing, debugging, code review, or quality task.
+
+**Architecture & Patterns:**
+renaissance-architecture, rag-architecture.md, rag-pipeline, human-architect-mindset, negentropy-lens
+→ Apply on ANY architecture decisions, system design, or structural refactoring.
+
+**DevOps & Tooling:**
+ci-cd, mcp-builder, skill-creator, nx-monorepo.md
+→ Apply on ANY build, deploy, pipeline, or tooling task.
+
+**Communication & Process:**
+adaptive-communication, interview-patterns.md, analysis.md
+→ Apply on ANY documentation, communication, planning, or interview prep task.
+
+**API & Backend:**
+claude-api, express-route, api-testing
+→ Apply on ANY API design, backend route, or integration task.
+
+### Rules:
+1. ALWAYS scan skills before starting work — no exceptions.
+2. Apply EVERY matching skill, not just one.
+3. If a task spans multiple categories, combine skills from all relevant categories.
+4. After completing a task, list which skills you applied so I can verify.
+5. If you're unsure whether a skill applies, apply it anyway — better to over-apply than miss one.
+6. Also check the standalone .md files in .claude/skills/ root — they contain important Angular and architecture guidelines.

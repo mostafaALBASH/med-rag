@@ -27,6 +27,7 @@
     "ingest": "tsx apps/rag-api/src/scripts/ingest.ts"
   },
   "devDependencies": {
+    "@angular-devkit/build-angular": "^19.2.23",
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@nx/angular": "^22.6.4",

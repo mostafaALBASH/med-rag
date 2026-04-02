@@ -1,5 +1,5 @@
 {
-  "name": "@med-rag/shared/utils",
+  "name": "@med-rag/shared-utils",
   "version": "0.0.1",
   "private": true,
   "main": "./src/index.ts",

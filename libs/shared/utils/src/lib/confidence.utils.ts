@@ -1,4 +1,4 @@
-import type { ConfidenceLevel } from '@med-rag/shared/api-interfaces';
+import type { ConfidenceLevel } from '@med-rag/shared-api-interfaces';
 
 export function scoreToConfidence(score: number): ConfidenceLevel {
   if (score > 0.8) return 'high';

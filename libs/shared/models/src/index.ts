@@ -6,4 +6,4 @@ export type {
   SectionType,
   Citation,
   DrugInteraction,
-} from '@med-rag/shared/api-interfaces';
+} from '@med-rag/shared-api-interfaces';

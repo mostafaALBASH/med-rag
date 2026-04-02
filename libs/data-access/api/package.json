@@ -1,5 +1,5 @@
 {
-  "name": "@med-rag/data-access/api",
+  "name": "@med-rag/data-access-api",
   "version": "0.0.1",
   "private": true,
   "main": "./src/index.ts",

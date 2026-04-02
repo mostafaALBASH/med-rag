@@ -1,5 +1,5 @@
 {
-  "name": "@med-rag/shared/api-interfaces",
+  "name": "@med-rag/shared-api-interfaces",
   "version": "0.0.1",
   "private": true,
   "main": "./src/index.ts",

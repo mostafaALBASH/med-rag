@@ -1,38 +1,19 @@
-// INTERVIEW: shared/api-interfaces is the single source of truth for HTTP contracts.
+// INTERVIEW: shared/api-interfaces is the HTTP contract layer — it owns request/response DTOs
+// and the single source of truth for API route paths (API_ROUTES const assertion).
+// Domain types live in @med-rag/shared/models; we re-export them here so consumers that only
+// deal with the HTTP layer can import everything from one place without coupling to models directly.
 // Both Angular (web) and Express (rag-api) import from this lib — type-safe end-to-end.
-// No duplication, no drift. Classic NX monorepo benefit.
 
-export type ConfidenceLevel = 'high' | 'medium' | 'low' | 'not_found';
+import type {
+  ConfidenceLevel,
+  SeverityLevel,
+  SectionType,
+  Citation,
+  DrugInteraction,
+} from '@med-rag/shared/models';
 
-export type SeverityLevel = 'major' | 'moderate' | 'minor' | 'none';
-
-export type SectionType =
-  | 'drug_interactions'
-  | 'warnings'
-  | 'contraindications'
-  | 'precautions'
-  | 'adverse_reactions'
-  | 'boxed_warning';
-
-export interface Citation {
-  index: number;
-  drug_name: string;
-  brand_names: string;
-  section_type: SectionType;
-  source_url: string;
-  last_updated: string;
-  relevance_score: number;
-}
-
-export interface DrugInteraction {
-  drugs: string[];
-  severity: SeverityLevel;
-  description: string;
-  mechanism: string;
-  clinical_significance: string;
-  management: string;
-  citations: number[]; // indices into the top-level citations array
-}
+// Re-export domain types for backward compatibility and consumer convenience
+export type { ConfidenceLevel, SeverityLevel, SectionType, Citation, DrugInteraction };
 
 export interface CheckInteractionRequest {
   drugs: string[]; // 2+ drug names (generic or brand)
@@ -48,6 +29,7 @@ export interface CheckInteractionResponse {
 
 // INTERVIEW: API_ROUTES as a const assertion = single source of truth for URL paths.
 // If the backend changes a route, the frontend TypeScript compiler catches the mismatch.
+// TypeScript's "as const" makes every string literal a narrowed type, not just `string`.
 export const API_ROUTES = {
   interactions: {
     check: '/api/interactions/check',

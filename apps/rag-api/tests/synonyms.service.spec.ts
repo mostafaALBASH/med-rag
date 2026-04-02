@@ -2,10 +2,13 @@ import { jest } from '@jest/globals';
 import axios from 'axios';
 
 jest.mock('axios');
+jest.mock('p-queue', () => {
+  class PQueue {
+    add(fn: () => unknown) { return fn(); }
+  }
+  return { __esModule: true, default: PQueue };
+});
 const mockAxios = axios as jest.Mocked<typeof axios>;
-
-// Reset module state between tests
-jest.resetModules();
 
 describe('SynonymsService', () => {
   beforeEach(() => {

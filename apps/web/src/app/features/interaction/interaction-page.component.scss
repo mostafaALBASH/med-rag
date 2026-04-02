@@ -4,7 +4,7 @@
   min-height: 100vh;
   background: var(--surface-bg, #f8f9fa);
 
-  @media (max-width: 768px) {
+  @media (max-width: 599px) {
     grid-template-columns: 1fr;
   }
 }
@@ -21,6 +21,12 @@
   top: 0;
   height: 100vh;
   overflow-y: auto;
+
+  @media (max-width: 599px) {
+    position: static;
+    height: auto;
+    max-height: 50vh;
+  }
 }
 
 .sidebar-title {
@@ -43,10 +49,31 @@
 
 .drug-form {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 
-  .drug-input-field { width: 100%; }
+  .drug-input-field {
+    flex: 1;
+    // Shrink the default Material form-field density for a tighter sidebar
+    ::ng-deep .mat-mdc-form-field-infix {
+      min-height: 40px;
+      padding-top: 10px !important;
+      padding-bottom: 6px !important;
+    }
+    ::ng-deep .mat-mdc-floating-label {
+      top: 20px;
+    }
+    ::ng-deep .mdc-notched-outline__notch {
+      // Ensure the notch is wide enough for the label so it never overlaps
+      border-right: none;
+    }
+  }
+
+  button[type="submit"] {
+    margin-top: 4px; // align with input (accounting for label space)
+    height: 40px;
+    flex-shrink: 0;
+  }
 }
 
 .drug-chips {
@@ -101,7 +128,7 @@
   max-width: 900px;
   overflow-y: auto;
 
-  @media (max-width: 768px) { padding: 1.5rem; }
+  @media (max-width: 599px) { padding: 1.5rem; }
 }
 
 .empty-state {

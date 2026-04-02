@@ -52,12 +52,12 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
 
         <!-- Drug input form -->
         <form [formGroup]="drugForm" (ngSubmit)="addDrug()" class="drug-form">
-          <mat-form-field appearance="outline" class="drug-input-field">
+          <mat-form-field appearance="outline" class="drug-input-field" subscriptSizing="dynamic">
             <mat-label>Add medication</mat-label>
             <input
               matInput
               formControlName="name"
-              placeholder="e.g. warfarin or Coumadin"
+              placeholder="e.g. warfarin"
               data-testid="drug-input"
               autocomplete="off"
             />

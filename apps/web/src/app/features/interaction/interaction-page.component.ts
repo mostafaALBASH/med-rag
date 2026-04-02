@@ -45,8 +45,9 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
       <!-- Sidebar: drug input -->
       <aside class="sidebar">
         <h1 class="sidebar-title">
-          <mat-icon>medication</mat-icon>
+          <span class="title-icon-wrap"><mat-icon>medication</mat-icon></span>
           Drug Interactions
+          <span class="sidebar-badge">RAG · FDA</span>
         </h1>
         <p class="sidebar-desc">Enter 2+ medications to check for interactions.</p>
 
@@ -65,7 +66,7 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
           </mat-form-field>
           <button
             mat-flat-button
-            color="primary"
+            class="add-btn"
             type="submit"
             [disabled]="drugForm.invalid"
             data-testid="add-drug-btn"
@@ -79,9 +80,11 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
         <div class="drug-chips" role="list">
           @for (drug of drugs(); track drug; let i = $index) {
             <div class="drug-chip-row" role="listitem">
+              <span class="drug-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
               <span class="drug-chip">{{ drug }}</span>
               <button
                 mat-icon-button
+                class="remove-btn"
                 (click)="removeDrug(i)"
                 [attr.aria-label]="'Remove ' + drug"
               >
@@ -91,22 +94,27 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
           }
         </div>
 
+        <div class="sidebar-divider"></div>
+
         <!-- Check button -->
         <button
           mat-flat-button
-          color="accent"
           class="check-btn"
           [disabled]="drugs().length < 2 || loading()"
           (click)="checkInteraction()"
           data-testid="check-btn"
         >
           @if (loading()) {
-            <mat-spinner diameter="20" />
+            <mat-spinner diameter="18" />
           } @else {
             <mat-icon>search</mat-icon>
           }
           Check Interactions
         </button>
+
+        <p class="drug-count-hint">
+          {{ drugs().length }}/2 medications added
+        </p>
 
         @if (error()) {
           <div class="error-banner" role="alert">
@@ -121,10 +129,15 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
         @if (!result() && !streaming()) {
           <!-- Empty state -->
           <div class="empty-state">
-            <mat-icon class="empty-icon">science</mat-icon>
+            <div class="empty-icon-wrap">
+              <div class="empty-icon-bg">
+                <mat-icon>science</mat-icon>
+              </div>
+            </div>
             <h2>Ready to check interactions</h2>
             <p>Add two or more medications on the left, then click "Check Interactions".</p>
             <p class="empty-hint">
+              <span class="dot"></span>
               Responses are generated from FDA drug label data — every claim is cited.
             </p>
           </div>
@@ -134,8 +147,10 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
           <!-- Streaming response with live token display -->
           <div class="stream-container">
             <div class="stream-header">
-              <mat-spinner diameter="16" />
               <span>Analyzing interactions…</span>
+              <span class="stream-dots">
+                <span></span><span></span><span></span>
+              </span>
             </div>
             <div class="stream-content">
               <!-- INTERVIEW: ngx-markdown renders streaming markdown in real time.
@@ -170,7 +185,8 @@ import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
             <div class="citations-section">
               <h3 class="citations-title">
                 <mat-icon>library_books</mat-icon>
-                FDA Label Sources ({{ result()!.citations.length }})
+                FDA Label Sources
+                <span class="citations-count">{{ result()!.citations.length }}</span>
               </h3>
               <div class="citations-grid">
                 @for (citation of result()!.citations; track citation.index) {

@@ -2,11 +2,11 @@
 // It demonstrates: NgRx signals via toSignal(), @defer for heavy citation rendering,
 // SSE streaming consumption via EventSource, and OnPush change detection.
 import {
-  Component, ChangeDetectionStrategy, OnInit, OnDestroy, inject, signal, computed
+  Component, ChangeDetectionStrategy, OnInit, OnDestroy, inject
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatInputModule } from '@angular/material/input';
@@ -23,7 +23,7 @@ import {
   selectStreamBuffer, selectError, selectStreaming,
 } from '../../store/interaction.reducer';
 import { API_ROUTES } from '@med-rag/shared-api-interfaces';
-import type { Citation, ConfidenceLevel } from '@med-rag/shared-api-interfaces';
+import type { ConfidenceLevel } from '@med-rag/shared-api-interfaces';
 
 @Component({
   selector: 'app-interaction-page',
@@ -282,7 +282,6 @@ export class InteractionPageComponent implements OnInit, OnDestroy {
     this.store.dispatch(InteractionActions.check({ drugs }));
     this.eventSource?.close();
 
-    const url = `${API_ROUTES.interactions.stream}`;
     // Use fetch for POST streaming (EventSource only supports GET)
     this.streamViaFetch(drugs);
   }

@@ -3,6 +3,9 @@
 // getRagApiUrl() returns the full URL on server, empty string on browser (relative works there).
 // Angular's HTTP interceptor uses this to prepend the URL on the server side.
 
+// Declare process for SSR compatibility — only accessed on Node.js side
+declare const process: { env: Record<string, string | undefined> };
+
 export function getRagApiUrl(): string {
   // Node.js environment (SSR server) — needs absolute URL to call rag-api
   if (typeof window === 'undefined') {

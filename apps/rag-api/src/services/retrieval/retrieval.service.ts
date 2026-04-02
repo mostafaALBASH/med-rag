@@ -36,15 +36,29 @@ let chromaClient: ChromaClient | null = null;
 let collection: Collection | null = null;
 let embedder: any = null;
 let reranker: any = null;
+let rerankerUnavailable = false; // set true if model fails to load
+
+// No-op embedding function: we always pass queryEmbeddings directly, so chromadb
+// never calls this — but v3 requires one to avoid importing @chroma-core/default-embed.
+const noopEmbeddingFn = {
+  generate: async (_texts: string[]): Promise<number[][]> => [],
+};
 
 async function getCollection(): Promise<Collection> {
   if (!chromaClient) {
-    chromaClient = new ChromaClient({ path: env.CHROMA_URL });
+    // chromadb v3 deprecated the `path` shorthand — parse URL into host/port/ssl.
+    const url = new URL(env.CHROMA_URL);
+    chromaClient = new ChromaClient({
+      host: url.hostname,
+      port: parseInt(url.port) || (url.protocol === 'https:' ? 443 : 8000),
+      ssl: url.protocol === 'https:',
+    });
   }
   if (!collection) {
     collection = await chromaClient.getOrCreateCollection({
       name: COLLECTION_NAME,
       metadata: { 'hnsw:space': 'cosine' },
+      embeddingFunction: noopEmbeddingFn,
     });
   }
   return collection;
@@ -64,10 +78,22 @@ async function embed(text: string): Promise<number[]> {
 // INTERVIEW: Cross-encoder scores query+document together — it "reads" the pair holistically.
 // Bi-encoder (cosine similarity) compares pre-computed vectors independently.
 // Cross-encoder is more accurate but too slow for full corpus; we run it on top-20 only.
+// Falls back to cosine similarity ordering if the re-ranker model is unavailable.
 async function rerank(query: string, chunks: RetrievedChunk[]): Promise<RetrievedChunk[]> {
+  if (rerankerUnavailable) {
+    logger.warn('Re-ranker unavailable, using cosine similarity ordering');
+    return chunks.sort((a, b) => b.score - a.score).slice(0, RERANK_TOP_K);
+  }
+
   if (!reranker) {
-    logger.info('Loading re-ranker: cross-encoder/ms-marco-MiniLM-L6-v2');
-    reranker = await pipeline('text-classification', 'Xenova/ms-marco-MiniLM-L6-v2');
+    try {
+      logger.info('Loading re-ranker: cross-encoder/ms-marco-MiniLM-L6-v2');
+      reranker = await pipeline('text-classification', 'Xenova/ms-marco-MiniLM-L6-v2');
+    } catch (err) {
+      logger.warn('Re-ranker failed to load, falling back to cosine similarity', { err });
+      rerankerUnavailable = true;
+      return chunks.sort((a, b) => b.score - a.score).slice(0, RERANK_TOP_K);
+    }
   }
 
   const pairs = chunks.map((c) => [query, c.content]);
@@ -83,7 +109,14 @@ export async function retrieve(
   query: string,
   drugNames: string[]
 ): Promise<RetrievalResult> {
-  const col = await getCollection();
+  let col: Collection;
+  try {
+    col = await getCollection();
+  } catch (err) {
+    logger.warn('ChromaDB unavailable, returning not_found', { err });
+    return { chunks: [], confidence: 'not_found' };
+  }
+
   const embedding = await embed(query);
 
   const results = await col.query({
